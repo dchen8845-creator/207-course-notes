@@ -46,32 +46,23 @@ public class Point {
    */
   @Override
   public String toString() {
-    // TODO
-    return "";
+    return "(" + x + ", " + y + ")";
   }
 
-  /**
-   * Returns whether {@code o} is a Point with the same x and y as this one.
-   *
-   * @param o the object to compare with
-   * @return true iff o is a Point with equal coordinates
-   */
   @Override
   public boolean equals(Object o) {
-    // TODO: check that o is a Point (use `instanceof`), cast it, and compare
-    //       the x and y fields.
-    return false;
+    if (this == o) {
+      return true;
+    }
+    if (!(o instanceof Point)) {
+      return false;
+    }
+    Point other = (Point) o;
+    return x == other.x && y == other.y;
   }
 
-  /**
-   * Returns a hash code consistent with {@link #equals(Object)} — equal points
-   * must return the same value.
-   *
-   * @return a hash code derived from x and y
-   */
   @Override
   public int hashCode() {
-    // TODO: Objects.hash(x, y) is an easy way to combine the fields.
-    return 0;
+    return Objects.hash(x, y);
   }
 }

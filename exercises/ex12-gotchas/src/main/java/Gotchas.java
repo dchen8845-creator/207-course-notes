@@ -28,36 +28,18 @@ public class Gotchas {
    * @param name the new name
    */
   public void setName(String name) {
-    // TODO: assign the parameter to the FIELD (hint: use `this`).
-    name = name;
+    this.name = name;
   }
 
-  /**
-   * Returns an independent deep copy of a 2-D array (Chapter 5.2: array copy).
-   * {@code grid.clone()} copies only the outer array — the inner arrays are
-   * shared with the original, so modifying the copy would modify the original.
-   *
-   * @param grid a 2-D array
-   * @return a copy whose inner arrays are also copies (nothing shared with grid)
-   */
   public static int[][] deepCopy(int[][] grid) {
-    // TODO: build a new outer array and copy EACH inner array too, so that
-    //       nothing is shared with `grid`.
-    return grid.clone();
+    int[][] copy = new int[grid.length][];
+    for (int i = 0; i < grid.length; i++) {
+      copy[i] = grid[i].clone();
+    }
+    return copy;
   }
 
-  /**
-   * Returns whether two Integers represent the same int value (Chapter 5.3:
-   * autoboxing). Using {@code ==} compares object references, which is only
-   * reliable for small cached values — for larger values, two equal Integers
-   * can be different objects.
-   *
-   * @param a the first value
-   * @param b the second value
-   * @return true iff a and b hold the same int value
-   */
   public static boolean sameValue(Integer a, Integer b) {
-    // TODO: compare the VALUES, not the references.
-    return a == b;
+    return a.equals(b);
   }
 }
